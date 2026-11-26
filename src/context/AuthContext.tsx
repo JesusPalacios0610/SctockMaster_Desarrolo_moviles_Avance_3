@@ -20,6 +20,7 @@ import {
 } from "../services/api";
 
 const TOKEN_KEY = "@stockmaster/auth/token-v1";
+const SECURE_STORE_TOKEN_KEY = "stockmaster-auth-token-v1";
 interface AuthStore {
   configured: boolean;
   loading: boolean;
@@ -44,15 +45,15 @@ const AuthContext = createContext<AuthStore | null>(null);
 async function readToken() {
   return Platform.OS === "web"
     ? AsyncStorage.getItem(TOKEN_KEY)
-    : SecureStore.getItemAsync(TOKEN_KEY);
+    : SecureStore.getItemAsync(SECURE_STORE_TOKEN_KEY);
 }
 async function writeToken(token: string) {
   if (Platform.OS === "web") await AsyncStorage.setItem(TOKEN_KEY, token);
-  else await SecureStore.setItemAsync(TOKEN_KEY, token);
+  else await SecureStore.setItemAsync(SECURE_STORE_TOKEN_KEY, token);
 }
 async function deleteToken() {
   if (Platform.OS === "web") await AsyncStorage.removeItem(TOKEN_KEY);
-  else await SecureStore.deleteItemAsync(TOKEN_KEY);
+  else await SecureStore.deleteItemAsync(SECURE_STORE_TOKEN_KEY);
 }
 
 export function AuthProvider({ children }: React.PropsWithChildren) {
